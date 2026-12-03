@@ -1,0 +1,6 @@
+Card_PSN;Model;AUTHORIZATION_CODE
+DMGX90000000X;FFNLNNTBN;X000XX,X000XX,X000XX,X000XX,X000XX,FFNLNNTBN
+
+# This file is a template, the list of codes you receive from novatel is usually already formatted in similar columns.
+# You just need to copy it over, remove the whitespace, and use semi-colons as field delimiters. The single row
+# here is just junk data, but a real row will look very similar. 

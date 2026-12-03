@@ -1,0 +1,6 @@
+{
+	"SerialDevice": "/dev/ttybase",
+	"AutoPowerControl": false
+}
+
+// AutoPowercontrol only works if running the script on a halfboard with Seth's software installed.
