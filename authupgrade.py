@@ -111,11 +111,12 @@ if __name__ == "__main__":
 	if auto_power_control:
 		print("turning RTK socket on...")
 		RTKPowerControl('on')
+		print("waiting 60 secs for card to power up...")
+		time.sleep(60)
 	else:
 		print("power control is set to manual")
-
-	print("waiting 60 secs for card to power up...")
-	time.sleep(60)
+		print("waiting 30 secs to ensure card is powered up...")
+		time.sleep(30)
 
 	# find current card PSN
 	print("getting board PSN...")
