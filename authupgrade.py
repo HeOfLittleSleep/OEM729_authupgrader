@@ -64,7 +64,10 @@ def RTKPowerControl(operation):
 	elif operation == "cycle":
 		poweroption = '--powercycle'
 	else:
-		sys.exit(f"illegal power control option: {operation}")
+		print(f"illegal power control option: {operation}")
+		input("Press any key to continue . . .")
+		sys.exit(1)
+		
 
 	try:
 		subprocess.run(
@@ -77,9 +80,13 @@ def RTKPowerControl(operation):
 		)
 
 	except subprocess.TimeoutExpired:
-		sys.exit("error: journalctl timed out")
+		print("error: rtkboard.py command timed out")
+		input("Press any key to continue . . .")
+		sys.exit(1)
 	except Exception as e:
-		sys.exit(f"error: {e}")
+		print(f"error: {e}")
+		input("Press any key to continue . . .")
+		sys.exit(1)
 
 if __name__ == "__main__":
 	# read config
@@ -100,12 +107,15 @@ if __name__ == "__main__":
 				print("On Linux, run with sudo, or ensure your user is in the dialout group:")
 				print("    sudo usermod -aG dialout $USER")
 				print("Then log out and back in (or run 'newgrp dialout').")
+				input("Press any key to continue . . .")
 				sys.exit(1)
 			else:
 				# Re-raise any other serial error
 				raise
 	else:
-		sys.exit("Serial device config was NONE. Ensure \"SerialDevice\" is set in config.json")
+		print("Serial device config was NONE. Ensure \"SerialDevice\" is set in config.json")
+		input("Press any key to continue . . .")
+		sys.exit(1)
 
 	# if autopower set, power card socket on, wait 60 for it to power up
 	if auto_power_control:
@@ -123,6 +133,7 @@ if __name__ == "__main__":
 	boardPsn = versionParser(ttyconfig, 3)
 	if not boardPsn:
 		print("PSN read returned NONE, exiting (is the socket powered and serial hooked up?)")
+		input("Press any key to continue . . .")
 		sys.exit(1)
 	else:
 		print(f"found board PSN: \"{boardPsn}\"")
@@ -133,14 +144,18 @@ if __name__ == "__main__":
 	authcode = next((row['AUTHORIZATION_CODE'] for row in authlist if boardPsn in row['Card_PSN']), None)
 	versiontarget = next((row['Model'] for row in authlist if boardPsn in row['Card_PSN']), None)
 	if authcode == None:
-		sys.exit(f"Board PSN \"{boardPsn}\" not found in auth code list, could not upgrade. Are you sure the list is up to date?")
+		print(f"Board PSN \"{boardPsn}\" not found in auth code list, could not upgrade. Are you sure the list is up to date?")
+		input("Press any key to continue . . .")
+		sys.exit(1)
 	else:
 		print(f"auth code found: {authcode}")
 
 	# firmware model pre-check
 	cardmodelpre = versionParser(ttyconfig, 1)
 	if cardmodelpre == "versiontarget":
-		sys.exit(f"card already at target firmware model ({versiontarget}), exiting")
+		print(f"card already at target firmware model ({versiontarget}), exiting")
+		input("Press any key to continue . . .")
+		sys.exit(1)
 	else:
 		print(f"card firmware model is {cardmodelpre}, continuing")
 
@@ -163,3 +178,5 @@ if __name__ == "__main__":
 		print("socket powered off, swap with next card")
 	else:
 		print("done, ENSURE SOCKET IS POWERED OFF BEFORE REMOVAL, then swap to next card.")
+
+	input("Script terminated, press any key to continue . . .")
