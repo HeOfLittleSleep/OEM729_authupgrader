@@ -91,7 +91,19 @@ if __name__ == "__main__":
 	auto_power_control = config.get("AutoPowerControl", True)   # defaults to Manual
 
 	if serial_device:
-		ttyconfig = serial.Serial(serial_device, timeout=2, baudrate=9600)
+		try:
+			ttyconfig = serial.Serial(serial_device, timeout=2, baudrate=9600)
+		except serial.SerialException as e:
+			# Permission was denied on the device
+			if getattr(e, "errno", None) == 13 or "Permission denied" in str(e):
+				print("Permission denied opening the serial port.")
+				print("On Linux, run with sudo, or ensure your user is in the dialout group:")
+				print("    sudo usermod -aG dialout $USER")
+				print("Then log out and back in (or run 'newgrp dialout').")
+				sys.exit(1)
+			else:
+				# Re-raise any other serial error
+				raise
 	else:
 		sys.exit("Serial device config was NONE. Ensure \"SerialDevice\" is set in config.json")
 
