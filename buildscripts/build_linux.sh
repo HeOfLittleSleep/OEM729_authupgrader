@@ -28,3 +28,4 @@ tar -czvf dist/authupgrade_linux.tar.gz authupgrade_linux/
 
 # cleanup, delete authupgrade_win\ directory and contents
 rm -r authupgrade_linux
+printf '%s' "Press any key to continue..."; IFS= read -r <"/dev/tty"
