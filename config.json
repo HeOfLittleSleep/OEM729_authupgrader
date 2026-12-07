@@ -1,6 +1,5 @@
 {
 	"SerialDevice": "/dev/ttybase",
-	"AutoPowerControl": false
+	"AutoPowerControl": false,
+	"_comment_": "AutoPowercontrol only works if running the script on a halfboard with Seth's software installed."
 }
-
-// AutoPowercontrol only works if running the script on a halfboard with Seth's software installed.
