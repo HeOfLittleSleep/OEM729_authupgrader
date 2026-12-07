@@ -8,13 +8,13 @@ import os
 
 
 def get_base_dir():
-    """Return the directory containing the EXE (or the script when running normally)."""
-    if getattr(sys, "frozen", False):
-        # Running as a PyInstaller EXE
-        return os.path.dirname(sys.executable)
-    else:
-        # Running as a normal .py file
-        return os.path.dirname(os.path.abspath(__file__))
+	"""Return the directory containing the EXE (or the script when running normally)."""
+	if getattr(sys, "frozen", False):
+		# Running as a PyInstaller EXE
+		return os.path.dirname(sys.executable)
+	else:
+		# Running as a normal .py file
+		return os.path.dirname(os.path.abspath(__file__))
 
 def sendCmd(serDev, command, sleeptime=0):
 	serDev.write(command)
