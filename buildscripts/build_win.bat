@@ -21,7 +21,8 @@ ECHO.>>authupgrade_win\instructions.txt
 ECHO Now you can simply run the script. After it completes, swap the card with the next one and rerun, repeat for each card>>authupgrade_win\instructions.txt
 
 :: create zip file of the authupgrade_win directory and place it in dist\
-powershell -Command "Compress-Archive -Path authupgrade_win\ -DestinationPath dist\authupgrade_win.zip"
+powershell -Command "Compress-Archive -Force -Path authupgrade_win\ -DestinationPath dist\authupgrade_win.zip"
 
 :: cleanup, delete authupgrade_win\ directory and contents
-RD authupgrade_win
+RD /S /Q authupgrade_win
+pause
