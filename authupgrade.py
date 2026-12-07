@@ -98,19 +98,6 @@ if __name__ == "__main__":
 	# if autopower set, power card socket on, wait 60 for it to power up
 	if auto_power_control:
 		print("turning RTK socket on...")
-		#try:
-		#	subprocess.run(
-		#		[
-		#			'sudo',
-		#			'/opt/netmon/rtkboard.py', '--poweron'
-		#		],
-		#		text=True,
-		#		timeout=20
-		#	)
-		#except subprocess.TimeoutExpired:
-		#	sys.exit("error: journalctl timed out")
-		#except Exception as e:
-		#	sys.exit(f"error: {e}")
 		RTKPowerControl('on')
 	else:
 		print("power control is set to manual")
@@ -159,19 +146,6 @@ if __name__ == "__main__":
 	if auto_power_control:
 		print("turning RTK socket off to prepare for card swap...")
 		time.sleep(30)
-		#try:
-		#	subprocess.run(
-		#		[
-		#			'sudo',
-		#			'/opt/netmon/rtkboard.py', '--poweroff'
-		#		],
-		#		text=True,
-		#		timeout=20
-		#	)
-		#except subprocess.TimeoutExpired:
-		#	sys.exit("error: journalctl timed out")
-		#except Exception as e:
-		#	sys.exit(f"error: {e}")
 		RTKPowerControl('off')
 		print("socket powered off, swap with next card")
 	else:
